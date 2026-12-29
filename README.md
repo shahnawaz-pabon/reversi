@@ -3,12 +3,16 @@
   <h1>Reversi</h1>
   <p>Play Reversi against the computer in your browser.</p>
   <p><a href="https://shahnawaz-pabon.github.io/reversi/"><strong>Play now</strong></a></p>
-  <img alt="The game in its light theme: score cards and buttons beside a teal board" width="800" src="./docs/screenshot.png" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshot-dark.png" />
+    <img alt="The game: score cards, a difficulty switch and buttons beside a jade board" width="800" src="./docs/screenshot.png" />
+  </picture>
 </div>
 
 ## Features
 
-- Three computer levels, and you can play as Black or White
+- Easy, Medium and Hard levels, which you can switch at any time, even mid-game
+- Play as Black or White
 - Undo (even a restart), move hints, live score and the last move marked
 - Light and dark themes, following your device unless you choose one
 - Your game and settings are saved in the browser

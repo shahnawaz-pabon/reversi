@@ -8,7 +8,7 @@ export function useTheme(theme: Theme) {
     const apply = () => {
       const dark = theme === 'dark' || (theme === 'system' && system.matches)
       document.documentElement.classList.toggle('dark', dark)
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#06191d' : '#cfe6df')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#151718' : '#f3f5f4')
     }
     apply()
     system.addEventListener('change', apply)

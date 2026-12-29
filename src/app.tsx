@@ -3,6 +3,7 @@ import { CircleHelp, Plus, RotateCcw, Settings as SettingsIcon, Undo2 } from 'lu
 import { cn } from 'cn'
 import { Board } from '@/components/board'
 import type { DialogName } from '@/components/dialogs'
+import { LevelPicker } from '@/components/level-picker'
 import { ScorePanel } from '@/components/score-panel'
 import { Button } from '@/components/ui/button'
 import { announcement, statusText } from '@/messages'
@@ -42,7 +43,8 @@ export function App() {
         </Button>
       </header>
 
-      <ScorePanel position={position} human={human} level={level} />
+      <ScorePanel position={position} human={human} />
+      <LevelPicker level={level} onChange={match.changeLevel} />
 
       <p className={cn('status flex min-h-7 items-center text-lg leading-tight font-bold', thinking && !position.passed && 'thinking')}>
         {statusText(position, human)}

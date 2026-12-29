@@ -59,6 +59,7 @@ export function useMatch() {
       undoMove: () => setMatch(undoMatch),
       restart: () => setMatch(restartMatch),
       startNew: (side: Player, newLevel: Level) => setMatch(newMatch(side, newLevel)),
+      changeLevel: (newLevel: Level) => setMatch((m) => ({ ...m, level: newLevel })),
       closeResult: () => setResultOpen(false),
       changeSettings: (change: Partial<Settings>) => setSettings((s) => ({ ...s, ...change })),
     }),

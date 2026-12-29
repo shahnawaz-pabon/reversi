@@ -5,49 +5,53 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Tidepool: a teal tray, pale foam or deep water around it, and one coral accent. */
+/* A jade board on neutral ground. Buttons and the active player share the board's hue. */
 :root {
   color-scheme: light;
-  --background: #cfe6df;
-  --foreground: #0b2a2d;
-  --popover: #eff8f5;
-  --popover-foreground: #0b2a2d;
-  --card: #eff8f5;
-  --primary: #b93814;
+  --background: #f3f5f4;
+  --foreground: #18211e;
+  --popover: #ffffff;
+  --popover-foreground: #18211e;
+  --card: #ffffff;
+  --primary: #17654f;
   --primary-foreground: #ffffff;
-  --secondary: #eff8f5;
-  --secondary-foreground: #0b2a2d;
-  --muted: #dcece7;
-  --muted-foreground: #3a5a5b;
-  --destructive: #b93814;
-  --border: #a9c9c1;
-  --input: #5f8583;
-  --ring: #0b2a2d;
-  --tray: #137a78;
-  --tray-edge: #0a4d4e;
-  --pocket: #0a4d4e;
+  --secondary: #ffffff;
+  --secondary-foreground: #18211e;
+  --muted: #eaeeec;
+  --muted-foreground: #55625d;
+  --destructive: #b3372b;
+  --border: #dbe1de;
+  --input: #7f8d88;
+  --ring: #17654f;
+  --tray: #55ad90;
+  --tray-edge: #35826a;
+  --pocket: #3b8b72;
+  --coords: #0b2a21;
+  --mark: #e5484d;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #06191d;
-  --foreground: #e2f3ef;
-  --popover: #103238;
-  --popover-foreground: #e2f3ef;
-  --card: #103238;
-  --primary: #ff8d68;
-  --primary-foreground: #2a0d03;
-  --secondary: #103238;
-  --secondary-foreground: #e2f3ef;
-  --muted: #1a434a;
-  --muted-foreground: #a8c9c5;
-  --destructive: #ff8d68;
-  --border: #265058;
-  --input: #6d9999;
-  --ring: #e2f3ef;
-  --tray: #0f6263;
-  --tray-edge: #083b3e;
-  --pocket: #0a4245;
+  --background: #151718;
+  --foreground: #eceeed;
+  --popover: #212526;
+  --popover-foreground: #eceeed;
+  --card: #212526;
+  --primary: #86dcbd;
+  --primary-foreground: #0c2a20;
+  --secondary: #212526;
+  --secondary-foreground: #eceeed;
+  --muted: #2d3233;
+  --muted-foreground: #a7b0ad;
+  --destructive: #ff8f86;
+  --border: #343a3b;
+  --input: #7c8784;
+  --ring: #86dcbd;
+  --tray: #35806a;
+  --tray-edge: #225746;
+  --pocket: #2a6b57;
+  --coords: #ffffff;
+  --mark: #e5484d;
 }
 
 @theme inline {
@@ -100,14 +104,14 @@
     .actions > :first-child { grid-column: auto }
   }
   .board-area {
-    width: min(100%, max(18rem, 100dvh - 19rem));
+    width: min(100%, max(18rem, 100dvh - 22.5rem));
     margin-inline: auto;
   }
   @media (min-width: 56rem), (min-width: 40rem) and (max-height: 32rem) {
     .screen {
       grid-template-columns: minmax(16rem, 21rem) minmax(0, min(44rem, 100dvh - 3rem));
-      grid-template-areas: "head board" "score board" "status board" "actions board";
-      grid-template-rows: auto auto auto 1fr;
+      grid-template-areas: "head board" "score board" "level board" "status board" "actions board";
+      grid-template-rows: auto auto auto auto 1fr;
       align-content: start;
       gap: 1rem clamp(1.25rem, 5vw, 4.5rem);
       /* Centres the board, which is at most 44rem tall. */
@@ -115,6 +119,7 @@
     }
     .head { grid-area: head }
     .score { grid-area: score; grid-template-columns: minmax(0, 1fr) }
+    .level { grid-area: level }
     .status { grid-area: status }
     .score .points { font-size: 3.25rem !important }
     .actions { grid-area: actions; align-self: start; margin-top: 0; grid-template-columns: 1fr 1fr }
@@ -125,7 +130,10 @@
     .screen { gap: 0.625rem 1.5rem; align-content: start }
     .score { grid-template-columns: 1fr 1fr }
     .score .points { font-size: 1.75rem !important }
-    .score .avatar { display: none !important }
+    .score .avatar, .actions svg { display: none !important }
+    .actions { grid-template-columns: 1.4fr 1fr 1fr }
+    .actions > * { padding-inline: 0.25rem }
+    .actions > :first-child { grid-column: auto }
   }
 
   /* Board */
@@ -134,11 +142,11 @@
     aspect-ratio: 1;
     padding: 5% 2.5% 2.5% 5%;
     border-radius: clamp(16px, 4%, 26px);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--tray), #fff 9%), var(--tray) 55%);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--tray), #fff 7%), var(--tray) 60%);
     box-shadow:
-      0 10px 0 var(--tray-edge),
-      0 24px 32px rgb(0 0 0 / 0.28),
-      inset 0 2px 0 rgb(255 255 255 / 0.2);
+      0 6px 0 var(--tray-edge),
+      0 18px 36px -8px rgb(0 0 0 / 0.3),
+      inset 0 1px 0 rgb(255 255 255 / 0.3);
   }
   .grid-squares { display: grid; height: 100%; grid-template-rows: repeat(8, minmax(0, 1fr)) }
   .grid-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)) }
@@ -150,7 +158,7 @@
     place-items: center;
     border-radius: 50%;
     background: var(--pocket);
-    box-shadow: inset 0 4px 6px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.17);
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28), 0 1px 0 rgb(255 255 255 / 0.14);
     outline: none;
     cursor: default;
     perspective: 400px;
@@ -164,10 +172,10 @@
   .pocket::before { content: ""; position: absolute; inset: -5%; border-radius: 25% }
 
   .hint {
-    width: 26%;
+    width: 24%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.62);
+    background: rgb(255 255 255 / 0.88);
   }
   /* A faint disc previews your move under the pointer. */
   .pocket[data-legal]:is(:hover, :focus-visible)::after {
@@ -192,12 +200,12 @@
   .face { border-radius: 50%; }
   .disc .face { position: absolute; inset: 0; backface-visibility: hidden }
   .face-black {
-    background: radial-gradient(circle at 34% 28%, #566063, #15191b 62%);
-    box-shadow: 0 2px 0 #000, 0 4px 6px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+    background: radial-gradient(circle at 34% 28%, #5d6467, #1b1f21 64%);
+    box-shadow: 0 2px 0 #08090a, 0 4px 7px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.28);
   }
   .face-white {
-    background: radial-gradient(circle at 34% 28%, #fff, #e6e4dc 70%);
-    box-shadow: 0 2px 0 #a9a69b, 0 4px 6px rgb(0 0 0 / 0.35);
+    background: radial-gradient(circle at 34% 28%, #fff, #eceeec 72%);
+    box-shadow: 0 2px 0 #b4bab7, 0 4px 7px rgb(0 0 0 / 0.28), inset 0 0 0 1px rgb(0 0 0 / 0.08);
   }
   .disc .face-white { transform: rotateY(180deg) }
 
@@ -206,14 +214,14 @@
     width: 22%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #ff7a50;
-    box-shadow: 0 0 0 2px rgb(0 0 0 / 0.35);
+    background: var(--mark);
+    box-shadow: 0 0 0 2px #fff;
   }
 
   .coords {
     position: absolute;
     display: grid;
-    color: rgb(255 255 255 / 0.88);
+    color: var(--coords);
     font-size: clamp(10px, 2.2cqw, 14px);
     line-height: 1;
     place-items: center;
