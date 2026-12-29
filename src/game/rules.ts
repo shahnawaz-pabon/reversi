@@ -20,7 +20,7 @@ const DIRECTIONS = [
 ] as const
 
 /** For each square, the squares reached by walking to the edge in each direction. */
-const RAYS: readonly (readonly (readonly number[])[])[] = Array.from({ length: SQUARES }, (_, square) =>
+export const RAYS: readonly (readonly (readonly number[])[])[] = Array.from({ length: SQUARES }, (_, square) =>
   DIRECTIONS.map(([dRow, dCol]) => {
     const ray: number[] = []
     let row = Math.floor(square / SIZE) + dRow
