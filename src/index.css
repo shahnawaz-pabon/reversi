@@ -5,51 +5,51 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* A jade board on neutral ground. Buttons and the active player share the board's hue. */
+/* A soft blue board on neutral ground. Buttons and the active player share the board's hue. */
 :root {
   color-scheme: light;
-  --background: #f3f5f4;
-  --foreground: #18211e;
+  --background: #f5f6fa;
+  --foreground: #1a1d29;
   --popover: #ffffff;
-  --popover-foreground: #18211e;
+  --popover-foreground: #1a1d29;
   --card: #ffffff;
-  --primary: #17654f;
+  --primary: #3b52b4;
   --primary-foreground: #ffffff;
   --secondary: #ffffff;
-  --secondary-foreground: #18211e;
-  --muted: #eaeeec;
-  --muted-foreground: #55625d;
+  --secondary-foreground: #1a1d29;
+  --muted: #eaecf4;
+  --muted-foreground: #575d72;
   --destructive: #b3372b;
-  --border: #dbe1de;
-  --input: #7f8d88;
-  --ring: #17654f;
-  --tray: #55ad90;
-  --tray-edge: #35826a;
-  --pocket: #3b8b72;
-  --coords: #0b2a21;
+  --border: #dcdfea;
+  --input: #80869b;
+  --ring: #3b52b4;
+  --tray: #92a6e3;
+  --tray-edge: #6379bd;
+  --pocket: #6b82c9;
+  --coords: #141d3d;
   --mark: #e5484d;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #151718;
-  --foreground: #eceeed;
-  --popover: #212526;
-  --popover-foreground: #eceeed;
-  --card: #212526;
-  --primary: #86dcbd;
-  --primary-foreground: #0c2a20;
-  --secondary: #212526;
-  --secondary-foreground: #eceeed;
-  --muted: #2d3233;
-  --muted-foreground: #a7b0ad;
+  --background: #15161a;
+  --foreground: #eeeff3;
+  --popover: #212329;
+  --popover-foreground: #eeeff3;
+  --card: #212329;
+  --primary: #b3c3ff;
+  --primary-foreground: #141d3d;
+  --secondary: #212329;
+  --secondary-foreground: #eeeff3;
+  --muted: #2d3038;
+  --muted-foreground: #a9aebb;
   --destructive: #ff8f86;
-  --border: #343a3b;
-  --input: #7c8784;
-  --ring: #86dcbd;
-  --tray: #35806a;
-  --tray-edge: #225746;
-  --pocket: #2a6b57;
+  --border: #353841;
+  --input: #7f8492;
+  --ring: #b3c3ff;
+  --tray: #5a72ba;
+  --tray-edge: #3b4d86;
+  --pocket: #4a60a4;
   --coords: #ffffff;
   --mark: #e5484d;
 }

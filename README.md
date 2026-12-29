@@ -5,7 +5,7 @@
   <p><a href="https://shahnawaz-pabon.github.io/reversi/"><strong>Play now</strong></a></p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshot-dark.png" />
-    <img alt="The game: score cards, a difficulty switch and buttons beside a jade board" width="800" src="./docs/screenshot.png" />
+    <img alt="The game: score cards, a difficulty switch and buttons beside a blue board" width="800" src="./docs/screenshot.png" />
   </picture>
 </div>
 
@@ -40,13 +40,57 @@ corner. Early on, leaving the computer few moves matters more than having many d
 | Home, End | Jump to the ends of a row |
 | Enter, Space | Place a disc |
 
-### Levels
+## Difficulty levels
 
-| Level | How it plays |
-| --- | --- |
-| Easy | Any valid move, at random |
-| Medium | The move that turns over the most discs |
-| Hard | Minimax with alpha-beta pruning, scoring corners and mobility, for up to 0.8 s a move |
+Pick a level with the switch under the scores. You can change it mid-game, and it applies from the computer's next move.
+The code is in [`src/ai/engine.ts`](src/ai/engine.ts).
+
+| Level | How it chooses a move | Looks ahead |
+| --- | --- | --- |
+| Easy | Any valid move, at random | No |
+| Medium | The move that turns over the most discs | No |
+| Hard | The move with the best outcome after searching possible replies | As far as it can in 0.8 s |
+
+### Easy
+
+Lists every valid move and picks one, each with the same chance.
+
+### Medium
+
+Counts how many discs each valid move would turn over and takes the highest. If several moves tie, it picks one of them
+at random. This is a greedy strategy: it gains discs now, but it can give away a corner on the next turn.
+
+### Hard
+
+Hard uses **minimax**: it assumes that both sides always play their best move, and picks the move that leaves it best off.
+
+1. **Search deeper step by step.** It searches one move ahead, then two, then three, and so on. When 0.8 s is up, it
+   plays the best move from the last depth it finished. If it has only one valid move, it plays it without searching.
+2. **Skip hopeless lines.** Alpha-beta pruning stops exploring a move once it is certain to be worse than one already
+   found. This never changes the answer, only the time it takes. Corners are tried first, and so is the best move from the
+   previous depth, because finding good moves early lets it skip more.
+3. **Score the position.** Where the search stops before the end of the game, it adds up these points. The same things
+   count against it when they favour you.
+
+   | What it looks at | Points |
+   | --- | --- |
+   | Holding a corner, which can never be turned over | +80 |
+   | Holding the square diagonally next to an empty corner | -25 |
+   | Holding a square beside an empty corner, along the edge | -12 |
+   | Mobility: each valid move it has | +6 |
+
+4. **Play the ending exactly.** Where a line reaches the end of the game, it uses the real result instead of points: any
+   win beats any unfinished position, and a bigger win beats a smaller one. Once few enough squares are left, it can
+   search every line to the end, so its play is perfect from there.
+
+The disc count is left out of the points on purpose. Having many discs early on often means having fewer good moves later.
+
+### Timing
+
+All levels run in a [Web Worker](https://developer.mozilla.org/docs/Web/API/Web_Workers_API), so the page stays
+responsive while the computer thinks. Every reply takes at least 0.5 s, so that you can follow the game. Undo, Restart
+or a change of level cancels a move that is still being worked out. If the browser cannot start the worker, Hard falls
+back to Medium so that the game can go on.
 
 ## Development
 
