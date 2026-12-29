@@ -57,7 +57,7 @@ export function App() {
         <Button onClick={over ? match.restart : () => setDialog('new')}>
           <Plus /> {over ? 'Play again' : 'New game'}
         </Button>
-        <Button variant="secondary" disabled={!match.canUndo} onClick={match.undoMove}>
+        <Button variant="secondary" disabled={!match.canUndo} title={match.undoRestart ? 'Undo restart' : undefined} aria-label={match.undoRestart ? 'Undo restart' : undefined} onClick={match.undoMove}>
           <Undo2 /> Undo
         </Button>
         <Button variant="secondary" disabled={!position.move} onClick={match.restart}>

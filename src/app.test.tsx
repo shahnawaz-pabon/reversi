@@ -110,3 +110,21 @@ it('explains how to play, and hides hints when asked', async () => {
   await user.click(await screen.findByRole('switch', { name: /Move hints/ }))
   expect(document.querySelectorAll('.pocket .hint')).toHaveLength(0)
 })
+
+it('brings back an unfinished game when a restart is undone', async () => {
+  open()
+  fireEvent.click(square('d3'))
+  requests.at(-1)!.reply(18)
+  await waitFor(() => expect(square('c3')).toHaveAccessibleName('c3, white, last move'))
+  const before = localStorage.getItem('reversi')
+
+  fireEvent.click(button('Restart'))
+  expect(square('d3')).toHaveAccessibleName('d3, empty, valid move')
+  fireEvent.click(button('Undo restart'))
+  expect(localStorage.getItem('reversi')).toBe(before)
+  expect(square('c3')).toHaveAccessibleName('c3, white, last move')
+
+  // Undo then goes back to taking back moves.
+  fireEvent.click(button('Undo'))
+  expect(button('Undo')).toBeDisabled()
+})

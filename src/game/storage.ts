@@ -1,4 +1,4 @@
-import { fromMoves, newGame, toMoves, type Game } from './game'
+import { canUndo, current, fromMoves, newGame, toMoves, undo, type Game } from './game'
 import { BLACK, WHITE, type Player } from './rules'
 
 export type Level = 'easy' | 'medium' | 'hard'
@@ -8,6 +8,8 @@ export interface Match {
   readonly game: Game
   readonly human: Player
   readonly level: Level
+  /** The unfinished game that Restart cleared, so Undo can bring it back. Not saved. */
+  readonly cleared?: Game
 }
 
 export interface Settings {
@@ -18,6 +20,22 @@ export interface Settings {
 const KEY = 'reversi'
 
 export const newMatch = (human: Player = BLACK, level: Level = 'medium'): Match => ({ game: newGame(), human, level })
+
+/** Starts again with the same side and level. */
+export const restartMatch = ({ game, human, level }: Match): Match => {
+  const fresh = newMatch(human, level)
+  return game.length > 1 && current(game).turn !== null ? { ...fresh, cleared: game } : fresh
+}
+
+export const undoesRestart = ({ game, human, cleared }: Match): boolean =>
+  cleared !== undefined && !canUndo(game, human)
+
+/** Takes back the player's last move or, before their first move, a restart. */
+export const undoMatch = (match: Match): Match => {
+  const { game, human, level, cleared } = match
+  if (cleared && undoesRestart(match)) return { game: cleared, human, level }
+  return { ...match, game: undo(game, human) }
+}
 
 export const defaultSettings: Settings = { theme: 'system', hints: true }
 
