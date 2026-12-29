@@ -9,7 +9,7 @@
 ## Features
 
 - Three computer levels, and you can play as Black or White
-- Undo, restart, move hints, live score and the last move marked
+- Undo (even a restart), move hints, live score and the last move marked
 - Light and dark themes, following your device unless you choose one
 - Your game and settings are saved in the browser
 - Works from 320px phones to desktop, with a keyboard, a screen reader or reduced motion

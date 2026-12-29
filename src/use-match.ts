@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { requestMove } from '@/ai/client'
-import { canUndo, current, play, undo } from '@/game/game'
+import { canUndo, current, play } from '@/game/game'
 import type { Player } from '@/game/rules'
-import { load, newMatch, save, type Level, type Match, type Settings } from '@/game/storage'
+import { load, newMatch, restartMatch, save, undoMatch, undoesRestart, type Level, type Match, type Settings } from '@/game/storage'
 
 /** The computer waits at least this long, so its replies are easy to follow. */
 export const THINKING_DELAY = 500
@@ -56,8 +56,8 @@ export function useMatch() {
     () => ({
       playSquare: (square: number) =>
         setMatch((m) => (current(m.game).turn === m.human ? { ...m, game: play(m.game, square) } : m)),
-      undoMove: () => setMatch((m) => ({ ...m, game: undo(m.game, m.human) })),
-      restart: () => setMatch((m) => newMatch(m.human, m.level)),
+      undoMove: () => setMatch(undoMatch),
+      restart: () => setMatch(restartMatch),
       startNew: (side: Player, newLevel: Level) => setMatch(newMatch(side, newLevel)),
       closeResult: () => setResultOpen(false),
       changeSettings: (change: Partial<Settings>) => setSettings((s) => ({ ...s, ...change })),
@@ -65,5 +65,10 @@ export function useMatch() {
     [],
   )
 
-  return { ...match, position, thinking, settings, resultOpen, canUndo: canUndo(game, human), ...actions }
+  const undoRestart = undoesRestart(match)
+  return {
+    ...match, position, thinking, settings, resultOpen, undoRestart,
+    canUndo: undoRestart || canUndo(game, human),
+    ...actions,
+  }
 }
