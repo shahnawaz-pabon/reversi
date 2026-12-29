@@ -8,10 +8,10 @@ import { BLACK, legalMoves } from '@/game/rules'
 import { serialize, newMatch, defaultSettings } from '@/game/storage'
 
 /** The computer's reply is held until a test releases it. */
-const requests: { board: readonly number[]; signal: AbortSignal; reply: (square: number) => void }[] = []
+const requests: { level: string; board: readonly number[]; signal: AbortSignal; reply: (square: number) => void }[] = []
 vi.mock('@/ai/client', () => ({
-  requestMove: (board: readonly number[], _p: number, _l: string, signal: AbortSignal) =>
-    new Promise<number>((reply) => requests.push({ board, signal, reply })),
+  requestMove: (board: readonly number[], _p: number, level: string, signal: AbortSignal) =>
+    new Promise<number>((reply) => requests.push({ level, board, signal, reply })),
 }))
 
 function open(saved?: string) {
@@ -127,4 +127,15 @@ it('brings back an unfinished game when a restart is undone', async () => {
   // Undo then goes back to taking back moves.
   fireEvent.click(button('Undo'))
   expect(button('Undo')).toBeDisabled()
+})
+
+it('changes the level from the main screen without losing the game', async () => {
+  open()
+  fireEvent.click(square('d3'))
+  const pending = requests.at(-1)!
+  await userEvent.click(screen.getByRole('radio', { name: 'Hard' }))
+  // The computer was thinking, so it starts again at the new level.
+  expect(pending.signal.aborted).toBe(true)
+  expect(requests.at(-1)!.level).toBe('hard')
+  expect(JSON.parse(localStorage.getItem('reversi')!).match).toEqual({ human: 1, level: 'hard', moves: [19] })
 })
