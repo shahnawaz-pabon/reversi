@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/ubuntu/latin-400.css";
+@import "@fontsource/ubuntu/latin-700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tidepool: a teal tray, pale foam or deep water around it, and one coral accent. */
+:root {
+  color-scheme: light;
+  --background: #cfe6df;
+  --foreground: #0b2a2d;
+  --popover: #eff8f5;
+  --popover-foreground: #0b2a2d;
+  --card: #eff8f5;
+  --primary: #b93814;
+  --primary-foreground: #ffffff;
+  --secondary: #eff8f5;
+  --secondary-foreground: #0b2a2d;
+  --muted: #dcece7;
+  --muted-foreground: #3a5a5b;
+  --destructive: #b93814;
+  --border: #a9c9c1;
+  --input: #5f8583;
+  --ring: #0b2a2d;
+  --tray: #137a78;
+  --tray-edge: #0a4d4e;
+  --pocket: #0a4d4e;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #06191d;
+  --foreground: #e2f3ef;
+  --popover: #103238;
+  --popover-foreground: #e2f3ef;
+  --card: #103238;
+  --primary: #ff8d68;
+  --primary-foreground: #2a0d03;
+  --secondary: #103238;
+  --secondary-foreground: #e2f3ef;
+  --muted: #1a434a;
+  --muted-foreground: #a8c9c5;
+  --destructive: #ff8d68;
+  --border: #265058;
+  --input: #6d9999;
+  --ring: #e2f3ef;
+  --tray: #0f6263;
+  --tray-edge: #083b3e;
+  --pocket: #0a4245;
+}
+
+@theme inline {
+  --font-sans: "Ubuntu", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    min-width: 320px;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  /* Screen: one column on phones, board beside the panel when there is width for both. */
+  .screen {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem);
+    justify-content: center;
+    align-content: safe center;
+    gap: 0.875rem;
+    min-height: 100dvh;
+    padding: 0.75rem 0.75rem 2rem;
+  }
+  .score { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem }
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem }
+  .actions > :first-child { grid-column: span 2 }
+  @media (min-width: 23rem) {
+    .actions { grid-template-columns: 1.2fr 1fr 1fr }
+    .actions > :first-child { grid-column: auto }
+  }
+  .board-area {
+    width: min(100%, max(18rem, 100dvh - 19rem));
+    margin-inline: auto;
+  }
+  @media (min-width: 56rem), (min-width: 40rem) and (max-height: 32rem) {
+    .screen {
+      grid-template-columns: minmax(16rem, 21rem) minmax(0, min(44rem, 100dvh - 3rem));
+      grid-template-areas: "head board" "score board" "status board" "actions board";
+      grid-template-rows: auto auto auto 1fr;
+      align-content: start;
+      gap: 1rem clamp(1.25rem, 5vw, 4.5rem);
+      /* Centres the board, which is at most 44rem tall. */
+      padding: max(1.25rem, (100dvh - 44rem) / 2) 1.25rem 1.25rem;
+    }
+    .head { grid-area: head }
+    .score { grid-area: score; grid-template-columns: minmax(0, 1fr) }
+    .status { grid-area: status }
+    .score .points { font-size: 3.25rem !important }
+    .actions { grid-area: actions; align-self: start; margin-top: 0; grid-template-columns: 1fr 1fr }
+    .actions > :first-child { grid-column: span 2 }
+    .board-area { grid-area: board; width: 100% }
+  }
+  @media (max-height: 32rem) and (min-width: 40rem) {
+    .screen { gap: 0.625rem 1.5rem; align-content: start }
+    .score { grid-template-columns: 1fr 1fr }
+    .score .points { font-size: 1.75rem !important }
+    .score .avatar { display: none !important }
+  }
+
+  /* Board */
+  .tray {
+    position: relative;
+    aspect-ratio: 1;
+    padding: 5% 2.5% 2.5% 5%;
+    border-radius: clamp(16px, 4%, 26px);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--tray), #fff 9%), var(--tray) 55%);
+    box-shadow:
+      0 10px 0 var(--tray-edge),
+      0 24px 32px rgb(0 0 0 / 0.28),
+      inset 0 2px 0 rgb(255 255 255 / 0.2);
+  }
+  .grid-squares { display: grid; height: 100%; grid-template-rows: repeat(8, minmax(0, 1fr)) }
+  .grid-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)) }
+  .grid-cell { display: grid; padding: 4% }
+
+  .pocket {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--pocket);
+    box-shadow: inset 0 4px 6px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.17);
+    outline: none;
+    cursor: default;
+    perspective: 400px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pocket[data-legal] { cursor: pointer }
+  .pocket:focus-visible { outline: 3px solid #fff; outline-offset: 1px; z-index: 1 }
+
+  /* Fills the gap to the next square, so every part of the board can be tapped. */
+  .pocket::before { content: ""; position: absolute; inset: -5%; border-radius: 25% }
+
+  .hint {
+    width: 26%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.62);
+  }
+  /* A faint disc previews your move under the pointer. */
+  .pocket[data-legal]:is(:hover, :focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 7%;
+    border-radius: 50%;
+    opacity: 0.5;
+    background: #15191b;
+  }
+  .pocket[data-legal="white"]:is(:hover, :focus-visible)::after { background: #f4f2ea }
+
+  .disc {
+    position: absolute;
+    inset: 7%;
+    transform-style: preserve-3d;
+    transition: transform 460ms cubic-bezier(0.45, 0.05, 0.3, 1) var(--delay, 0ms);
+  }
+  .disc[data-color="white"] { transform: rotateY(180deg) }
+  .disc[data-placed] { animation: place 240ms cubic-bezier(0.2, 0.8, 0.3, 1.15) backwards }
+
+  .face { border-radius: 50%; }
+  .disc .face { position: absolute; inset: 0; backface-visibility: hidden }
+  .face-black {
+    background: radial-gradient(circle at 34% 28%, #566063, #15191b 62%);
+    box-shadow: 0 2px 0 #000, 0 4px 6px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  }
+  .face-white {
+    background: radial-gradient(circle at 34% 28%, #fff, #e6e4dc 70%);
+    box-shadow: 0 2px 0 #a9a69b, 0 4px 6px rgb(0 0 0 / 0.35);
+  }
+  .disc .face-white { transform: rotateY(180deg) }
+
+  .last-mark {
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff7a50;
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 0.35);
+  }
+
+  .coords {
+    position: absolute;
+    display: grid;
+    color: rgb(255 255 255 / 0.88);
+    font-size: clamp(10px, 2.2cqw, 14px);
+    line-height: 1;
+    place-items: center;
+  }
+  .coords-cols { inset: 0 2.5% auto 5%; height: 5%; grid-template-columns: repeat(8, 1fr) }
+  .coords-rows { inset: 5% auto 2.5% 0; width: 5%; grid-template-rows: repeat(8, 1fr) }
+
+  .thinking { animation: thinking 1.1s ease-in-out infinite alternate }
+}
+
+@keyframes place { from { transform: scale(1.35) rotateY(var(--turn, 0deg)); opacity: 0 } }
+@keyframes thinking { to { opacity: 0.45 } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .thinking { animation: none }
+}
